@@ -1,0 +1,7 @@
+$kind: http-request
+name: GET Profil Akun Saya (/api/v1/users/me)
+url: "{{baseUrl}}/api/v1/users/me"
+method: GET
+headers:
+  Authorization: Bearer {{managerToken}}
+order: 1000

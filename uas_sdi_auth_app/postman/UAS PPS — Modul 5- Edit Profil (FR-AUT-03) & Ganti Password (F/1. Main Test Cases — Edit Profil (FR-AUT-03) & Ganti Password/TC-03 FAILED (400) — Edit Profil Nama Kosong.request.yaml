@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/users/me"
+method: PUT
+headers:
+  Authorization: Bearer {{managerToken}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: ""
+    - type: text
+      key: phone
+      value: "081234567891"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 3000

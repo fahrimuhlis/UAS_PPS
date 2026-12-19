@@ -1,0 +1,14 @@
+$kind: collection
+name: "UAS PPS — Modul 5: Edit Profil (FR-AUT-03) & Ganti Password (FR-AUT-04)"
+description: |-
+  Koleksi pengujian REST API 4-Layer SOA untuk Modul 5 (Otentifikasi & Manajemen Akun) dengan fokus Edit Profil, Ganti Password, dan Log Aktivitas Global.
+
+  Petunjuk cepat:
+  1. Pastikan server lokal berjalan di http://localhost:3000 (klik 2x JALANKAN_WEB.bat atau jalankan `node src/server.js`).
+  2. Jalankan folder '0. Setup Autentikasi' terlebih dahulu agar variabel adminToken, managerToken, dan creatorToken tersimpan otomatis.
+  3. Jalankan skenario TC-01 s.d. TC-07 pada folder '1. Main Test Cases' lalu ambil screenshot untuk laporan Bagian 3.a.(iv).
+variables:
+  baseUrl: http://localhost:3000
+  adminToken: ""
+  managerToken: ""
+  creatorToken: ""

@@ -1,0 +1,7 @@
+$kind: http-request
+name: GET Ringkasan Dasbor (/api/v1/dashboard/summary)
+url: "{{baseUrl}}/api/v1/dashboard/summary"
+method: GET
+headers:
+  Authorization: Bearer {{managerToken}}
+order: 3000

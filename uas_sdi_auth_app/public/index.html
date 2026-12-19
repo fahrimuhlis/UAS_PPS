@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Hub — Sistem Manajemen Konten Pemasaran</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <div id="loginView" class="login-page">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="login-hero">
+          <div class="hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 11 18-5v12L3 14v-3z"/>
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+            </svg>
+          </div>
+          <h1>Content Hub</h1>
+          <p>Sistem Manajemen Konten Pemasaran</p>
+        </div>
+
+        <form id="loginForm" class="login-body" novalidate>
+          <div id="loginAlert" class="inline-alert hidden" role="alert"></div>
+
+          <div class="form-group">
+            <label for="loginEmail">Email <span class="req">*</span></label>
+            <input
+              id="loginEmail"
+              type="email"
+              placeholder="nama@contenthub.id"
+              value="admin@contenthub.id"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password <span class="req">*</span></label>
+            <div class="input-with-icon">
+              <input
+                id="loginPassword"
+                type="password"
+                placeholder="••••••••"
+                value="Password123!"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="icon-toggle-btn" data-toggle-pw="loginPassword" aria-label="Tampilkan password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="dev-role-label">Login sebagai <span>(Dev mode)</span></div>
+            <div class="role-selector" id="loginRoleSelector">
+              <button type="button" class="role-btn active" data-role="Admin">Admin</button>
+              <button type="button" class="role-btn" data-role="Manager">Manager</button>
+              <button type="button" class="role-btn" data-role="Creator">Creator</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+      </div>
+
+      <footer class="login-footer">© 2026 Content Hub. Internal System.</footer>
+    </div>
+  </div>
+
+  <!-- ================= AUTHENTICATED APP SHELL ================= -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 11 18-5v12L3 14v-3z"/>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Content Hub</span>
+          <span class="brand-subtitle">Manajemen Konten</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu Utama">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Dasbor</span>
+        </button>
+
+        <button type="button" class="nav-item disabled" disabled aria-disabled="true" title="Menu Manajemen Pengguna dinonaktifkan sesuai fokus studi kasus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Manajemen Pengguna</span>
+          <span class="nav-disabled-tag">Nonaktif</span>
+        </button>
+
+        <button type="button" class="nav-item disabled" disabled aria-disabled="true" title="Menu Data Master dinonaktifkan sesuai fokus studi kasus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
+            <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>
+          </svg>
+          <span>Data Master</span>
+          <span class="nav-disabled-tag">Nonaktif</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+          </svg>
+          <span>Log Aktivitas Global</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="dev-switcher">
+          <div class="dev-switcher-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m16 3 4 4-4 4"/>
+              <path d="M20 7H4"/>
+              <path d="m8 21-4-4 4-4"/>
+              <path d="M4 17h16"/>
+            </svg>
+            <span>Dev: Ganti Role</span>
+          </div>
+          <div class="dev-switcher-pills" id="sidebarRoleSwitcher">
+            <button type="button" class="dev-pill" data-switch-role="Admin">Admin</button>
+            <button type="button" class="dev-pill" data-switch-role="Manager">Manager</button>
+            <button type="button" class="dev-pill" data-switch-role="Creator">Creator</button>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-user" id="sidebarProfileBtn" title="Lihat Profil Pengguna">
+          <div class="avatar avatar-sm" id="sidebarAvatar">AU</div>
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name" id="sidebarUserName">Admin Utama</span>
+            <span class="sidebar-user-role" id="sidebarUserRole">Admin</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="topbar-breadcrumb" id="topbarBreadcrumb">Dasbor Admin</div>
+
+        <div class="topbar-actions">
+          <button type="button" class="notif-btn" id="btnNotifBell" title="Lihat Log Aktivitas Global">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadgeCount">0</span>
+          </button>
+
+          <div class="user-menu-wrap">
+            <button type="button" class="user-menu-trigger" id="userMenuTrigger" aria-expanded="false">
+              <div class="avatar avatar-xs" id="topbarAvatar">AU</div>
+              <span class="topbar-user-name" id="topbarUserName">Admin Utama</span>
+            </button>
+
+            <div id="userDropdown" class="user-dropdown hidden">
+              <div class="dropdown-header">
+                <div class="dropdown-name" id="dropdownUserName">Admin Utama</div>
+                <div class="dropdown-email" id="dropdownUserEmail">admin@contenthub.id</div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="btnDropdownProfile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profil</span>
+              </button>
+              <button type="button" class="dropdown-item dropdown-item-danger" id="btnDropdownLogout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="page-content">
+        <!-- ========== VIEW 1: DASBOR ========== -->
+        <section id="viewDashboard" class="view-section">
+          <div class="page-header">
+            <h2 id="dashboardTitle">Dasbor Admin</h2>
+            <p class="page-subtitle">Ringkasan sistem dan aktivitas terbaru.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-meta">
+                <span class="stat-label">User Aktif</span>
+                <span class="stat-value" id="statActiveUsers">0</span>
+              </div>
+              <div class="stat-icon stat-icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-meta">
+                <span class="stat-label">User Nonaktif</span>
+                <span class="stat-value" id="statInactiveUsers">0</span>
+              </div>
+              <div class="stat-icon stat-icon-slate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <line x1="17" y1="8" x2="22" y2="13"/>
+                  <line x1="22" y1="8" x2="17" y2="13"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-meta">
+                <span class="stat-label">Total Log</span>
+                <span class="stat-value" id="statTotalLogs">0</span>
+              </div>
+              <div class="stat-icon stat-icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-meta">
+                <span class="stat-label">Log Hari Ini</span>
+                <span class="stat-value" id="statTodayLogs">0</span>
+              </div>
+              <div class="stat-icon stat-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="card-section-header">
+              <div class="card-title-with-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="7" x="3" y="3" rx="1"/>
+                  <rect width="18" height="7" x="3" y="14" rx="1"/>
+                </svg>
+                <h3>Aktivitas Terbaru</h3>
+              </div>
+              <button type="button" class="link-btn" id="btnViewAllLogs">Lihat Semua Log →</button>
+            </div>
+            <div id="recentActivityList" class="activity-feed">
+              <div class="empty-state">Memuat aktivitas terbaru...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 2: PROFIL PENGGUNA ========== -->
+        <section id="viewProfile" class="view-section hidden">
+          <div class="page-header">
+            <h2>Profil Pengguna</h2>
+            <p class="page-subtitle">Informasi detail profil dan peran akun Anda dalam sistem.</p>
+          </div>
+
+          <div class="surface-card profile-card">
+            <div class="profile-left">
+              <div class="profile-avatar-wrap">
+                <div class="avatar avatar-xl" id="profileAvatar">AU</div>
+                <button type="button" class="avatar-camera-btn" id="btnQuickEditAvatar" title="Ubah foto profil">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                    <circle cx="12" cy="13" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <h3 class="profile-display-name" id="profileDisplayName">Admin Utama</h3>
+              <p class="profile-display-title" id="profileDisplayTitle">Administrator Sistem</p>
+              <span class="role-badge" id="profileRoleBadge">Admin</span>
+            </div>
+
+            <div class="profile-right">
+              <div class="profile-right-header">
+                <div>
+                  <h3>Rincian Profil</h3>
+                  <p class="muted-sm">Informasi identitas akun yang terdaftar.</p>
+                </div>
+                <button type="button" class="btn btn-outline-sm" id="btnGoEditProfile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                    <path d="m15 5 4 4"/>
+                  </svg>
+                  <span>Edit Profil</span>
+                </button>
+              </div>
+
+              <div class="detail-list">
+                <div class="detail-row">
+                  <div class="detail-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>Nama Lengkap</span>
+                  </div>
+                  <div class="detail-value" id="detailName">-</div>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="16" x="2" y="4" rx="2"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span>Email</span>
+                  </div>
+                  <div class="detail-value" id="detailEmail">-</div>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span>Nomor Telepon</span>
+                  </div>
+                  <div class="detail-value" id="detailPhone">-</div>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                    </svg>
+                    <span>Jabatan / Role</span>
+                  </div>
+                  <div class="detail-value detail-role-combo">
+                    <span id="detailRoleTitle">Administrator Sistem</span>
+                    <span class="role-badge" id="detailRoleBadge">Admin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 3: EDIT PROFIL & GANTI PASSWORD ========== -->
+        <section id="viewEditProfile" class="view-section hidden">
+          <div class="page-header">
+            <h2>Edit Profil</h2>
+            <p class="page-subtitle">Perbarui informasi profil dan kata sandi akun Anda.</p>
+          </div>
+
+          <form id="editProfileForm" class="surface-card edit-profile-card" novalidate>
+            <div class="edit-left">
+              <div class="avatar avatar-xl" id="editAvatarPreview">AU</div>
+              <p class="photo-hint">Format foto: JPG, PNG. Maks. 5MB</p>
+              <input type="file" id="editPhotoInput" accept="image/jpeg,image/png" class="hidden" />
+              <button type="button" class="btn btn-outline-sm" id="btnPickPhoto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                <span>Pilih Foto</span>
+              </button>
+              <span id="selectedPhotoName" class="selected-file-name hidden"></span>
+            </div>
+
+            <div class="edit-right">
+              <div id="editProfileAlert" class="inline-alert hidden" role="alert"></div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="editName">Nama Lengkap <span class="req">*</span></label>
+                  <input id="editName" type="text" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="editEmail">Email <span class="req">*</span></label>
+                  <input id="editEmail" type="email" disabled />
+                  <small class="field-hint">Email akun terdaftar</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="editPhone">Nomor Telepon <span class="req">*</span></label>
+                  <input id="editPhone" type="text" placeholder="0812xxxxxxxx" />
+                </div>
+
+                <div class="form-group">
+                  <label for="editRole">Jabatan / Role <span class="req">*</span></label>
+                  <input id="editRole" type="text" disabled />
+                  <small class="field-hint">Hak akses dikelola oleh Admin</small>
+                </div>
+              </div>
+
+              <div class="password-section">
+                <div class="password-section-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <h4>Ganti Password</h4>
+                </div>
+                <p class="muted-sm">Kosongkan kolom kata sandi jika tidak ingin mengubah kata sandi.</p>
+
+                <div class="form-group password-old-row">
+                  <label for="editOldPassword">Password Lama</label>
+                  <div class="input-with-icon">
+                    <input id="editOldPassword" type="password" placeholder="Masukkan password lama untuk verifikasi" autocomplete="current-password" />
+                    <button type="button" class="icon-toggle-btn" data-toggle-pw="editOldPassword" aria-label="Tampilkan password lama">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="editNewPassword">Password Baru</label>
+                    <div class="input-with-icon">
+                      <input id="editNewPassword" type="password" placeholder="Masukkan password baru" autocomplete="new-password" />
+                      <button type="button" class="icon-toggle-btn" data-toggle-pw="editNewPassword" aria-label="Tampilkan password baru">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                          <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <small class="field-hint">Minimal 8 karakter.</small>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editConfirmPassword">Konfirmasi Password</label>
+                    <div class="input-with-icon">
+                      <input id="editConfirmPassword" type="password" placeholder="Konfirmasi password baru" autocomplete="new-password" />
+                      <button type="button" class="icon-toggle-btn" data-toggle-pw="editConfirmPassword" aria-label="Tampilkan konfirmasi password">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                          <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions-right">
+                <button type="button" class="btn btn-light" id="btnCancelEdit">Batal</button>
+                <button type="submit" class="btn btn-primary" id="btnSaveProfile">Simpan Perubahan</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ========== VIEW 4: LOG AKTIVITAS GLOBAL ========== -->
+        <section id="viewLogs" class="view-section hidden">
+          <div class="page-header page-header-row">
+            <div>
+              <h2>Log Aktivitas Global</h2>
+              <p class="page-subtitle">Rekam jejak seluruh aktivitas sistem pada database.</p>
+            </div>
+            <div class="header-action-group">
+              <button type="button" class="btn btn-outline-sm" id="btnRefreshLogs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                  <path d="M21 3v5h-5"/>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                  <path d="M8 16H3v5"/>
+                </svg>
+                <span>Muat Ulang</span>
+              </button>
+              <button type="button" class="btn btn-outline-sm" id="btnExportLogs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Export</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="logs-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input id="logSearchInput" type="text" placeholder="Cari pengguna atau aktivitas..." />
+            </div>
+
+            <select id="logActionFilter" class="filter-select" aria-label="Filter berdasarkan aksi">
+              <option value="ALL">Semua Aksi</option>
+              <option value="LOGIN_SUCCESS">Login</option>
+              <option value="LOGIN_FAILED">Login Gagal</option>
+              <option value="LOGOUT_SUCCESS">Logout</option>
+              <option value="UPDATE_PROFILE">Edit Profil</option>
+              <option value="CHANGE_PASSWORD">Ganti Password</option>
+              <option value="REGISTER_USER">User Dibuat</option>
+              <option value="UPDATE_ROLE">Ubah Role</option>
+              <option value="DEACTIVATE_USER">User Dinonaktifkan</option>
+              <option value="DELETE_USER">User Dihapus</option>
+            </select>
+          </div>
+
+          <div class="surface-card table-card">
+            <div class="table-wrap">
+              <table class="logs-table">
+                <thead>
+                  <tr>
+                    <th style="width: 170px;">Waktu</th>
+                    <th style="width: 210px;">Pengguna</th>
+                    <th style="width: 175px;">Aksi</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody">
+                  <tr>
+                    <td colspan="4" class="empty-state">Memuat log aktivitas...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

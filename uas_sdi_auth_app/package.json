@@ -1,0 +1,18 @@
+{
+  "name": "contenthub-auth-soa",
+  "version": "1.0.0",
+  "description": "Modul 5: Otentifikasi & Manajemen Akun (FR-AUT-01 s.d. FR-AUT-08) - 4-Layer SOA Implementation with Node.js & Express",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test:api": "node tests/test_api.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

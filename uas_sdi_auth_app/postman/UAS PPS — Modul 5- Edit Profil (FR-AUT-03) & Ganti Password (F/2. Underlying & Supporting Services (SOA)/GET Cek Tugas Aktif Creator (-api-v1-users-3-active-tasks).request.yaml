@@ -1,0 +1,7 @@
+$kind: http-request
+name: GET Cek Tugas Aktif Creator (/api/v1/users/3/active-tasks)
+url: "{{baseUrl}}/api/v1/users/3/active-tasks"
+method: GET
+headers:
+  Authorization: Bearer {{managerToken}}
+order: 2000

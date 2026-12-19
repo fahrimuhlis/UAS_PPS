@@ -1,0 +1,9 @@
+$kind: http-request
+name: GET Log Aktivitas Global (/api/v1/logs/auth-events)
+url: "{{baseUrl}}/api/v1/logs/auth-events?limit=20"
+method: GET
+headers:
+  Authorization: Bearer {{managerToken}}
+queryParams:
+  limit: "20"
+order: 4000
